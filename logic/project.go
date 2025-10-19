@@ -1,0 +1,38 @@
+package logic
+
+import (
+	"time"
+)
+
+type StorageProject interface {
+	AddProject(Project) error
+	DeleteProject(string) error
+	GetProjects() []Project
+	GetProject(string) Project
+	UpdateProject(Project) error
+}
+
+func isValid(name string, charLimit int) bool { return len(name) <= charLimit }
+
+type Project struct {
+	Name       string   `db:"name"`
+	Statuses   []string `db:"possibleStatus"`
+	InsertDate string   `db:"insertDate"`
+}
+
+func NewProject(name string, statuses []string) Project {
+	if !isValid(name, 200) {
+		return Project{}
+	}
+	for i := range statuses {
+		if !isValid(statuses[i], 50) {
+			return Project{}
+		}
+	}
+
+	return Project{
+		Name:       name,
+		Statuses:   statuses,
+		InsertDate: time.Now().Format(time.DateOnly),
+	}
+}
