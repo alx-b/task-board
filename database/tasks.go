@@ -8,27 +8,6 @@ import (
 	"github.com/alx-b/task-board/logic"
 )
 
-// func (db *DB) GetProjects() []string {
-// 	rows, err := db.conn.Query("SELECT project FROM tasks group by project")
-
-// 	if err != nil {
-// 	}
-
-// 	defer rows.Close()
-
-// 	projects := []string{}
-
-// 	for rows.Next() {
-// 		project := ""
-// 		rows.Scan(
-// 			&project,
-// 		)
-// 		projects = append(projects, project)
-// 	}
-
-// 	return projects
-// }
-
 func (db *DB) GetTask(id int) logic.Task {
 	rows, err := db.conn.Query("SELECT id, name, description, status, project, insertDate FROM tasks WHERE id=?", id)
 	if err != nil {
