@@ -9,14 +9,14 @@ type StorageProject interface {
 	DeleteProject(string) error
 	GetProjects() []Project
 	GetProject(string) Project
-	UpdateProject(Project) error
+	UpdateProject(Project, string) error
 }
 
 func isValid(name string, charLimit int) bool { return len(name) <= charLimit }
 
 type Project struct {
 	Name       string   `db:"name"`
-	Statuses   []string `db:"possibleStatus"`
+	Statuses   []string `db:"possibleStatuses"`
 	InsertDate string   `db:"insertDate"`
 }
 
