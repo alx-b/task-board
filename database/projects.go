@@ -84,7 +84,7 @@ func (db *DB) GetProjects() []logic.Project {
 }
 
 func (db *DB) GetProject(name string) logic.Project {
-	rows, err := db.conn.Query("SELECT * FROM projects WHERE name=?", name)
+	rows, err := db.conn.Query("SELECT name, possibleStatuses, insertDate FROM projects WHERE name=?", name)
 
 	if err != nil {
 		fmt.Println("error: Get(): ", err)
@@ -102,8 +102,8 @@ func (db *DB) GetProject(name string) logic.Project {
 		}{}
 		err := rows.Scan(
 			&newProject.Name,
-			&newProject.InsertDate,
 			&newProject.Statuses,
+			&newProject.InsertDate,
 		)
 
 		if err != nil {

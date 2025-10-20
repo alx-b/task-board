@@ -7,8 +7,6 @@ import (
 	"github.com/alx-b/task-board/logic"
 )
 
-var db *DB = NewDB(true)
-
 func TestAddProject(t *testing.T) {
 	proj := logic.Project{
 		Name:       "testing",
@@ -127,7 +125,7 @@ func TestGetProjects(t *testing.T) {
 		if got[i].Name != projs[i].Name ||
 			!reflect.DeepEqual(got[i].Statuses, projs[i].Statuses) ||
 			got[i].InsertDate != projs[i].InsertDate {
-			t.Errorf("\ngot: %v\nwant: %v", got, projs[i])
+			t.Errorf("\ngot: %v\nwant: %v", got[i], projs[i])
 		}
 	}
 }
