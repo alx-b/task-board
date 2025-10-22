@@ -12,7 +12,7 @@ type StorageProject interface {
 	UpdateProject(Project, string) error
 }
 
-func isValid(name string, charLimit int) bool { return len(name) <= charLimit }
+func isValid(input string, charLimit int) bool { return len(input) <= charLimit }
 
 type Project struct {
 	Name       string   `db:"name"`
