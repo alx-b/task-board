@@ -7,23 +7,24 @@ type FullStorage interface {
 	StorageTask
 }
 
+// Board
+// store:    interface to Database
+// project:  currently selected project
+// tasks:    tasks under currently selected project
 type Board struct {
 	store   FullStorage
 	project Project
 	tasks   []Task
 }
 
-func NewBoard(store FullStorage, projectName string) Board {
-	project := store.GetProject(projectName)
-	tasks := store.GetTasks(projectName)
-
+// NewBoard init Board with storage
+func NewBoard(store FullStorage) Board {
 	return Board{
-		store:   store,
-		project: project,
-		tasks:   tasks,
+		store: store,
 	}
 }
 
+// GetProjectAndTasks takes project's name to fetch project and tasks info
 func (b *Board) GetProjectAndTasks(projectName string) (Project, []Task) {
 	b.project = b.store.GetProject(projectName)
 	b.tasks = b.store.GetTasks(projectName)
@@ -31,6 +32,7 @@ func (b *Board) GetProjectAndTasks(projectName string) (Project, []Task) {
 	return b.project, b.tasks
 }
 
+// SplitTasksByStatuses group Board.tasks by their status
 func (b *Board) SplitTasksByStatuses() map[string][]Task {
 	tasksByStatus := map[string][]Task{}
 	for _, task := range b.tasks {
@@ -40,6 +42,7 @@ func (b *Board) SplitTasksByStatuses() map[string][]Task {
 	return tasksByStatus
 }
 
+// ChangeTaskToPreviousStatus update task to previous status
 func (b *Board) ChangeTaskToPreviousStatus(index int) Task {
 	for i, status := range b.project.Statuses {
 		if b.tasks[index].Status == status {
@@ -53,6 +56,7 @@ func (b *Board) ChangeTaskToPreviousStatus(index int) Task {
 	return b.tasks[index]
 }
 
+// ChangeTaskToNextStatus update task to next status
 func (b *Board) ChangeTaskToNextStatus(index int) Task {
 	for i, status := range b.project.Statuses {
 		if b.tasks[index].Status == status {
@@ -66,6 +70,12 @@ func (b *Board) ChangeTaskToNextStatus(index int) Task {
 	return b.tasks[index]
 }
 
+// GetPossibleStatusForProject simple getter function for statuses of project
+func (b *Board) GetPossibleStatusForProject() []string {
+	return b.project.Statuses
+}
+
+// UpdateTask update task to database
 func (b *Board) UpdateTask(task Task) error {
 	err := b.store.UpdateTask(task)
 	if err != nil {
@@ -73,4 +83,15 @@ func (b *Board) UpdateTask(task Task) error {
 	}
 
 	return nil
+}
+
+// GetProjectNames fetch all projects and contain their names
+func (b *Board) GetProjectNames() []string {
+	projectNames := []string{}
+	projects := b.store.GetProjects()
+	for i := range projects {
+		projectNames = append(projectNames, projects[i].Name)
+	}
+
+	return projectNames
 }

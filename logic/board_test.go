@@ -115,3 +115,19 @@ func TestChangeTaskToNextStatus(t *testing.T) {
 		t.Errorf("\nGot: %v\nWant: %v", result, expectation)
 	}
 }
+
+func TestGetPossibleStatusForProject(t *testing.T) {
+	board := Board{
+		project: Project{
+			Name:     "project1",
+			Statuses: []string{"to do", "doing", "done"},
+		},
+	}
+
+	result := board.GetPossibleStatusForProject()
+	expectation := board.project.Statuses
+
+	if !reflect.DeepEqual(result, expectation) {
+		t.Errorf("\nGot: %v\nWant: %v", result, expectation)
+	}
+}
