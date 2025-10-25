@@ -43,31 +43,38 @@ func (b *Board) SplitTasksByStatuses() map[string][]Task {
 }
 
 // ChangeTaskToPreviousStatus update task to previous status
-func (b *Board) ChangeTaskToPreviousStatus(index int) Task {
+func (b *Board) ChangeTaskToPreviousStatus(task Task) Task {
 	for i, status := range b.project.Statuses {
-		if b.tasks[index].Status == status {
-			if i > 0 {
-				b.tasks[index].Status = b.project.Statuses[i-1]
-			}
+		if task.Status == status && i > 0 {
+			task.Status = b.project.Statuses[i-1]
 			break
 		}
 	}
 
-	return b.tasks[index]
+	for i := range b.tasks {
+		if b.tasks[i].Id == task.Id {
+			b.tasks[i] = task
+		}
+	}
+
+	return task
 }
 
 // ChangeTaskToNextStatus update task to next status
-func (b *Board) ChangeTaskToNextStatus(index int) Task {
+func (b *Board) ChangeTaskToNextStatus(task Task) Task {
 	for i, status := range b.project.Statuses {
-		if b.tasks[index].Status == status {
-			if i < len(b.project.Statuses)-1 {
-				b.tasks[index].Status = b.project.Statuses[i+1]
-			}
+		if task.Status == status && i < len(b.project.Statuses)-1 {
+			task.Status = b.project.Statuses[i+1]
 			break
 		}
 	}
+	for i := range b.tasks {
+		if b.tasks[i].Id == task.Id {
+			b.tasks[i] = task
+		}
+	}
 
-	return b.tasks[index]
+	return task
 }
 
 // GetPossibleStatusForProject simple getter function for statuses of project
