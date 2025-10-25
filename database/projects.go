@@ -50,7 +50,7 @@ func (db *DB) GetProjects() []logic.Project {
 	rows, err := db.conn.Query("SELECT * FROM projects")
 
 	if err != nil {
-		fmt.Println("error: GetAll(): ", err)
+		fmt.Println("error: GetProjects(): ", err)
 	}
 
 	defer rows.Close()
@@ -70,7 +70,7 @@ func (db *DB) GetProjects() []logic.Project {
 		)
 
 		if err != nil {
-			fmt.Println("error: GetAll() rows.Scan: ", err)
+			fmt.Println("error: GetProjects() rows.Scan: ", err)
 		}
 		newProject := logic.Project{
 			Name:       project.Name,
@@ -87,7 +87,7 @@ func (db *DB) GetProject(name string) logic.Project {
 	rows, err := db.conn.Query("SELECT name, possibleStatuses, insertDate FROM projects WHERE name=?", name)
 
 	if err != nil {
-		fmt.Println("error: Get(): ", err)
+		fmt.Println("error: GetProject(): ", err)
 	}
 
 	defer rows.Close()
@@ -107,7 +107,7 @@ func (db *DB) GetProject(name string) logic.Project {
 		)
 
 		if err != nil {
-			fmt.Println("error: Get() rows.Scan: ", err)
+			fmt.Println("error: GetProject() rows.Scan: ", err)
 		}
 		project = logic.Project{
 			Name:       newProject.Name,

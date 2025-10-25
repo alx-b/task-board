@@ -39,7 +39,7 @@ func (db *DB) GetTasks(project string) []logic.Task {
 	// rows, err := db.conn.Query("SELECT * FROM tasks JOIN projects ON tasks.project = projects.name WHERE project=?", project)
 
 	if err != nil {
-		fmt.Println("error: Get(string): ", err)
+		fmt.Println("error: GetTasks(string): ", err)
 	}
 
 	defer rows.Close()
@@ -57,7 +57,7 @@ func (db *DB) GetTasks(project string) []logic.Task {
 			&task.InsertDate,
 		)
 		if err != nil {
-			fmt.Println("error: Get(string) rows.Scan: ", err)
+			fmt.Println("error: GetTasks(string) rows.Scan: ", err)
 		}
 		tasks = append(tasks, task)
 	}
