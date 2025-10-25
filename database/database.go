@@ -12,7 +12,7 @@ type DB struct {
 }
 
 func NewDB(inMemory bool) *DB {
-	path := "./database/myDB.sqlite3"
+	path := "./myDB.sqlite3"
 	if inMemory {
 		path = ":memory:"
 	}
