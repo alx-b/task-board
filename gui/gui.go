@@ -46,6 +46,10 @@ func (a *App) updateLoop(w *nucular.Window) {
 
 	a.updateDropdown(w)
 	a.updateColumns(w)
+	w.Row(24).StaticScaled(150, 0)
+	if w.ButtonText("Add Task") {
+
+	}
 }
 
 func (a *App) updateDropdown(w *nucular.Window) {
@@ -78,6 +82,8 @@ func (a *App) updateColumns(w *nucular.Window) {
 				win.Row(32).StaticScaled(20, 0, 20)
 				if j != 0 {
 					if win.ButtonText("<") {
+						t := a.board.ChangeTaskToPreviousStatus(tasksByStatus[status][i])
+						a.board.UpdateTask(t)
 					}
 				} else {
 					win.Spacing(1)
@@ -88,6 +94,8 @@ func (a *App) updateColumns(w *nucular.Window) {
 
 				if j != len(statuses)-1 {
 					if win.ButtonText(">") {
+						t := a.board.ChangeTaskToNextStatus(tasksByStatus[status][i])
+						a.board.UpdateTask(t)
 					}
 				} else {
 					win.Spacing(1)
