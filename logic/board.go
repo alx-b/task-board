@@ -92,7 +92,17 @@ func (b *Board) UpdateTask(task Task) error {
 	return nil
 }
 
-// GetProjectNames fetch all projects and contain their names
+// SaveTask write task to database
+func (b *Board) SaveTask(task Task) error {
+	err := b.store.AddTask(task)
+	if err != nil {
+		fmt.Println("AddTask error: ", err)
+	}
+
+	return nil
+}
+
+// GetProjectNames fetch all projects and gather their names
 func (b *Board) GetProjectNames() []string {
 	projectNames := []string{}
 	projects := b.store.GetProjects()
