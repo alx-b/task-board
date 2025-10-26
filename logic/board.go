@@ -92,6 +92,16 @@ func (b *Board) UpdateTask(task Task) error {
 	return nil
 }
 
+// UpdateProject update project to database
+func (b *Board) UpdateProject(project Project) error {
+	err := b.store.UpdateProject(project, "")
+	if err != nil {
+		fmt.Println("UpdateTask error: ", err)
+	}
+
+	return nil
+}
+
 // SaveTask write task to database
 func (b *Board) SaveTask(task Task) error {
 	err := b.store.AddTask(task)
@@ -107,6 +117,23 @@ func (b *Board) SaveProject(project Project) error {
 	err := b.store.AddProject(project)
 	if err != nil {
 		fmt.Println("AddProject error: ", err)
+	}
+
+	return nil
+}
+
+// DeleteProject remove project and its tasks from database
+func (b *Board) DeleteProject(projectName string) error {
+	err := b.store.DeleteProject(projectName)
+
+	if err != nil {
+		fmt.Println("DeleteProject error: ", err)
+	}
+
+	err = b.store.DeleteTasksFromProject(projectName)
+
+	if err != nil {
+		fmt.Println("DeleteProject delete tasks error: ", err)
 	}
 
 	return nil

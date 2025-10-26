@@ -104,6 +104,22 @@ func (db *DB) DeleteTask(id int) error {
 	return nil
 }
 
+func (db *DB) DeleteTasksFromProject(projectName string) error {
+	result, err := db.conn.Exec("DELETE FROM tasks WHERE project=?", projectName)
+
+	if err != nil {
+		return err
+	}
+
+	_, err = result.RowsAffected()
+
+	if err != nil {
+		return err
+	}
+
+	return nil
+}
+
 func (db *DB) UpdateTask(task logic.Task) error {
 	result, err := db.conn.Exec("UPDATE tasks SET name=?, description=?, status=?, project=? WHERE id=?", task.Name, task.Description, task.Status, task.Project, task.Id)
 

@@ -7,6 +7,7 @@ import (
 type StorageTask interface {
 	AddTask(Task) error
 	DeleteTask(int) error
+	DeleteTasksFromProject(string) error
 	GetTasks(string) []Task
 	GetTask(int) Task
 	UpdateTask(Task) error
