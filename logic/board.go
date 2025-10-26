@@ -102,6 +102,16 @@ func (b *Board) SaveTask(task Task) error {
 	return nil
 }
 
+// SaveProject write project to database
+func (b *Board) SaveProject(project Project) error {
+	err := b.store.AddProject(project)
+	if err != nil {
+		fmt.Println("AddProject error: ", err)
+	}
+
+	return nil
+}
+
 // GetProjectNames fetch all projects and gather their names
 func (b *Board) GetProjectNames() []string {
 	projectNames := []string{}
