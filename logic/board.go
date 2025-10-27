@@ -53,12 +53,23 @@ func (b *Board) GetPreviousStatus(task Task) string {
 	return ""
 }
 
+func (b *Board) GetNextStatus(task Task) string {
+	for i, status := range b.project.Statuses {
+		if task.Status == status && i < len(b.project.Statuses)-1 {
+			return b.project.Statuses[i+1]
+		}
+	}
+
+	return ""
+}
+
 // ChangeTaskToPreviousStatus update task to previous status
 func (b *Board) ChangeTaskToPreviousStatus(task Task) Task {
 	newStatus := b.GetPreviousStatus(task)
 	if newStatus == "" {
 		return task
 	}
+	task.Status = newStatus
 	b.UpdateTask(task)
 	b.GetProjectAndTasks(b.project.Name)
 
@@ -67,17 +78,13 @@ func (b *Board) ChangeTaskToPreviousStatus(task Task) Task {
 
 // ChangeTaskToNextStatus update task to next status
 func (b *Board) ChangeTaskToNextStatus(task Task) Task {
-	for i, status := range b.project.Statuses {
-		if task.Status == status && i < len(b.project.Statuses)-1 {
-			task.Status = b.project.Statuses[i+1]
-			break
-		}
+	newStatus := b.GetNextStatus(task)
+	if newStatus == "" {
+		return task
 	}
-	for i := range b.tasks {
-		if b.tasks[i].Id == task.Id {
-			b.tasks[i] = task
-		}
-	}
+	task.Status = newStatus
+	b.UpdateTask(task)
+	b.GetProjectAndTasks(b.project.Name)
 
 	return task
 }

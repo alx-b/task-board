@@ -119,8 +119,7 @@ func (a *App) updateColumns(w *nucular.Window) {
 				win.Row(32).StaticScaled(20, 0, 20)
 				if j != 0 {
 					if win.ButtonText("<") {
-						t := a.board.ChangeTaskToPreviousStatus(tasksByStatus[status][i])
-						a.board.UpdateTask(t)
+						a.board.ChangeTaskToPreviousStatus(tasksByStatus[status][i])
 					}
 				} else {
 					win.Spacing(1)
@@ -134,8 +133,7 @@ func (a *App) updateColumns(w *nucular.Window) {
 
 				if j != len(statuses)-1 {
 					if win.ButtonText(">") {
-						t := a.board.ChangeTaskToNextStatus(tasksByStatus[status][i])
-						a.board.UpdateTask(t)
+						a.board.ChangeTaskToNextStatus(tasksByStatus[status][i])
 					}
 				} else {
 					win.Spacing(1)
