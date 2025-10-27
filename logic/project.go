@@ -15,6 +15,7 @@ type StorageProject interface {
 func isValid(input string, charLimit int) bool { return len(input) <= charLimit }
 
 type Project struct {
+	Id         int      `db:"id"`
 	Name       string   `db:"name"`
 	Statuses   []string `db:"possibleStatuses"`
 	InsertDate string   `db:"insertDate"`

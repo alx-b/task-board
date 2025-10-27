@@ -24,18 +24,18 @@ func NewDB(inMemory bool) *DB {
 
 	stringQueries := []string{
 		`CREATE TABLE IF NOT EXISTS projects (
-	name TEXT PRIMARY KEY,
+	id INTEGER PRIMARY KEY,
+	name TEXT UNIQUE,
 	insertDate TEXT,
-	possibleStatuses TEXT
+	possibleStatuses TEXT NOT NULL
 	)`,
 		`CREATE TABLE IF NOT EXISTS tasks (
 	id INTEGER PRIMARY KEY,
-	name TEXT,
+	name TEXT NOT NULL,
 	description TEXT,
-	status TEXT,
+	status TEXT NOT NULL,
 	insertDate TEXT,
-	project TEXT,
-	FOREIGN KEY(project) REFERENCES projects(name)
+	project TEXT NOT NULL
 	)`,
 	}
 

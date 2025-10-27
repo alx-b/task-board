@@ -59,11 +59,13 @@ func (db *DB) GetProjects() []logic.Project {
 
 	for rows.Next() {
 		project := struct {
+			Id         int
 			Name       string
 			Statuses   string
 			InsertDate string
 		}{}
 		err := rows.Scan(
+			&project.Id,
 			&project.Name,
 			&project.InsertDate,
 			&project.Statuses,
@@ -73,6 +75,7 @@ func (db *DB) GetProjects() []logic.Project {
 			fmt.Println("error: GetProjects() rows.Scan: ", err)
 		}
 		newProject := logic.Project{
+			Id:         project.Id,
 			Name:       project.Name,
 			Statuses:   strings.Split(project.Statuses, ","),
 			InsertDate: project.InsertDate,
@@ -84,7 +87,7 @@ func (db *DB) GetProjects() []logic.Project {
 }
 
 func (db *DB) GetProject(name string) logic.Project {
-	rows, err := db.conn.Query("SELECT name, possibleStatuses, insertDate FROM projects WHERE name=?", name)
+	rows, err := db.conn.Query("SELECT id, name, possibleStatuses, insertDate FROM projects WHERE name=?", name)
 
 	if err != nil {
 		fmt.Println("error: GetProject(): ", err)
@@ -96,11 +99,13 @@ func (db *DB) GetProject(name string) logic.Project {
 
 	for rows.Next() {
 		newProject := struct {
+			Id         int
 			Name       string
 			Statuses   string
 			InsertDate string
 		}{}
 		err := rows.Scan(
+			&newProject.Id,
 			&newProject.Name,
 			&newProject.Statuses,
 			&newProject.InsertDate,
@@ -110,6 +115,7 @@ func (db *DB) GetProject(name string) logic.Project {
 			fmt.Println("error: GetProject() rows.Scan: ", err)
 		}
 		project = logic.Project{
+			Id:         newProject.Id,
 			Name:       newProject.Name,
 			Statuses:   strings.Split(newProject.Statuses, ","),
 			InsertDate: newProject.InsertDate,
