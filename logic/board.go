@@ -42,20 +42,25 @@ func (b *Board) SplitTasksByStatuses() map[string][]Task {
 	return tasksByStatus
 }
 
-// ChangeTaskToPreviousStatus update task to previous status
-func (b *Board) ChangeTaskToPreviousStatus(task Task) Task {
+// GetPreviousStatus returns previous status or empty string
+func (b *Board) GetPreviousStatus(task Task) string {
 	for i, status := range b.project.Statuses {
 		if task.Status == status && i > 0 {
-			task.Status = b.project.Statuses[i-1]
-			break
+			return b.project.Statuses[i-1]
 		}
 	}
 
-	for i := range b.tasks {
-		if b.tasks[i].Id == task.Id {
-			b.tasks[i] = task
-		}
+	return ""
+}
+
+// ChangeTaskToPreviousStatus update task to previous status
+func (b *Board) ChangeTaskToPreviousStatus(task Task) Task {
+	newStatus := b.GetPreviousStatus(task)
+	if newStatus == "" {
+		return task
 	}
+	b.UpdateTask(task)
+	b.GetProjectAndTasks(b.project.Name)
 
 	return task
 }
