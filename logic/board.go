@@ -12,9 +12,10 @@ type FullStorage interface {
 // project:  currently selected project
 // tasks:    tasks under currently selected project
 type Board struct {
-	store   FullStorage
-	project Project
-	tasks   []Task
+	store         FullStorage
+	project       Project
+	tasks         []Task
+	tasksByStatus map[string][]Task
 }
 
 // NewBoard init Board with storage
@@ -24,20 +25,26 @@ func NewBoard(store FullStorage) Board {
 	}
 }
 
+func (b *Board) TasksByStatus() map[string][]Task {
+	return b.tasksByStatus
+}
+
 // GetProjectAndTasks takes project's name to fetch project and tasks info
 func (b *Board) GetProjectAndTasks(projectName string) (Project, []Task) {
 	b.project = b.store.GetProject(projectName)
 	b.tasks = b.store.GetTasks(projectName)
+	b.tasksByStatus = b.splitTasksByStatuses()
 
 	return b.project, b.tasks
 }
 
 // SplitTasksByStatuses group Board.tasks by their status
-func (b *Board) SplitTasksByStatuses() map[string][]Task {
+func (b *Board) splitTasksByStatuses() map[string][]Task {
 	tasksByStatus := map[string][]Task{}
 	for _, task := range b.tasks {
 		tasksByStatus[task.Status] = append(tasksByStatus[task.Status], task)
 	}
+	b.tasksByStatus = tasksByStatus
 
 	return tasksByStatus
 }
@@ -108,14 +115,15 @@ func (b *Board) UpdateTask(task Task) error {
 func (b *Board) UpdateProject(project Project) error {
 	err := b.store.UpdateProject(project, "")
 	if err != nil {
-		fmt.Println("UpdateTask error: ", err)
+		fmt.Println("UpdateProject error: ", err)
 	}
 
 	return nil
 }
 
 // SaveTask write task to database
-func (b *Board) SaveTask(task Task) error {
+func (b *Board) SaveTask(name, description, project string) error {
+	task := NewTask(name, description, b.project.Statuses[0], project)
 	err := b.store.AddTask(task)
 	if err != nil {
 		fmt.Println("AddTask error: ", err)
@@ -125,7 +133,8 @@ func (b *Board) SaveTask(task Task) error {
 }
 
 // SaveProject write project to database
-func (b *Board) SaveProject(project Project) error {
+func (b *Board) SaveProject(name string, statuses []string) error {
+	project := NewProject(name, statuses)
 	err := b.store.AddProject(project)
 	if err != nil {
 		fmt.Println("AddProject error: ", err)
