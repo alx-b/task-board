@@ -57,7 +57,7 @@ func (b *Board) GetPreviousStatus(task Task) string {
 		}
 	}
 
-	return ""
+	return task.Status
 }
 
 func (b *Board) GetNextStatus(task Task) string {
@@ -67,13 +67,13 @@ func (b *Board) GetNextStatus(task Task) string {
 		}
 	}
 
-	return ""
+	return task.Status
 }
 
 // ChangeTaskToPreviousStatus update task to previous status
 func (b *Board) ChangeTaskToPreviousStatus(task Task) Task {
 	newStatus := b.GetPreviousStatus(task)
-	if newStatus == "" {
+	if task.Status == newStatus {
 		return task
 	}
 	task.Status = newStatus
@@ -86,7 +86,7 @@ func (b *Board) ChangeTaskToPreviousStatus(task Task) Task {
 // ChangeTaskToNextStatus update task to next status
 func (b *Board) ChangeTaskToNextStatus(task Task) Task {
 	newStatus := b.GetNextStatus(task)
-	if newStatus == "" {
+	if task.Status == newStatus {
 		return task
 	}
 	task.Status = newStatus

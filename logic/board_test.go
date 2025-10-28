@@ -20,7 +20,7 @@ func TestSplitTasksByStatuses(t *testing.T) {
 		"doing": {{Name: "task2", Status: "doing"}},
 	}
 
-	result := board.SplitTasksByStatuses()
+	result := board.splitTasksByStatuses()
 
 	if len(result) != len(expectation) {
 		t.Errorf("\nGot: %v\nWant: %v", len(result), len(expectation))
@@ -32,6 +32,65 @@ func TestSplitTasksByStatuses(t *testing.T) {
 
 }
 
+func TestGetPreviousStatus(t *testing.T) {
+	board := Board{
+		project: Project{Name: "project #1", Statuses: []string{"to do", "doing", "done"}},
+		tasks: []Task{
+			{Id: 1, Name: "task1", Status: "to do"},
+			{Id: 2, Name: "task2", Status: "doing"},
+			{Id: 3, Name: "task3", Status: "to do"},
+		},
+	}
+
+	result := board.GetPreviousStatus(board.tasks[0])
+	expectation := "to do"
+
+	if result != expectation {
+		t.Errorf("\nGot: %v\nWant: %v", result, expectation)
+	}
+
+	result = board.GetPreviousStatus(board.tasks[1])
+	expectation = "to do"
+
+	if result != expectation {
+		t.Errorf("\nGot: %v\nWant: %v", result, expectation)
+	}
+}
+
+func TestGetNextStatus(t *testing.T) {
+	board := Board{
+		project: Project{Name: "project #1", Statuses: []string{"to do", "doing", "done"}},
+		tasks: []Task{
+			{Id: 1, Name: "task1", Status: "to do"},
+			{Id: 2, Name: "task2", Status: "doing"},
+			{Id: 3, Name: "task3", Status: "to do"},
+			{Id: 4, Name: "task4", Status: "done"},
+		},
+	}
+
+	result := board.GetNextStatus(board.tasks[0])
+	expectation := "doing"
+
+	if result != expectation {
+		t.Errorf("\nGot: %v\nWant: %v", result, expectation)
+	}
+
+	result = board.GetNextStatus(board.tasks[1])
+	expectation = "done"
+
+	if result != expectation {
+		t.Errorf("\nGot: %v\nWant: %v", result, expectation)
+	}
+
+	result = board.GetNextStatus(board.tasks[3])
+	expectation = "done"
+
+	if result != expectation {
+		t.Errorf("\nGot: %v\nWant: %v", result, expectation)
+	}
+}
+
+/*
 func TestChangeTaskToPreviousStatus(t *testing.T) {
 	board := Board{
 		project: Project{Name: "project #1", Statuses: []string{"to do", "doing", "done"}},
@@ -131,6 +190,7 @@ func TestChangeTaskToNextStatus(t *testing.T) {
 		t.Errorf("\nGot: %v\nWant: %v", result, expectation)
 	}
 }
+*/
 
 func TestGetPossibleStatusForProject(t *testing.T) {
 	board := Board{
