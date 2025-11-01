@@ -1,6 +1,8 @@
 package gui
 
 import (
+	"image/color"
+
 	"github.com/aarzilli/nucular"
 	"github.com/aarzilli/nucular/style"
 
@@ -90,4 +92,16 @@ func (a *App) titleBar(w *nucular.Window) {
 	if w.ButtonText("X") {
 		a.mainWindow.Close()
 	}
+}
+
+func (a *App) redButtonColor() {
+	a.mainWindow.Style().Button.Normal.Data.Color = color.RGBA{160, 60, 60, 255}
+	a.mainWindow.Style().Button.Hover.Data.Color = color.RGBA{170, 70, 70, 255}
+	a.mainWindow.Style().Button.Active.Data.Color = color.RGBA{175, 75, 75, 255}
+}
+
+func (a *App) defaultButtonColor() {
+	a.mainWindow.Style().Button.Normal.Data.Color = color.RGBA{48, 83, 111, 255}
+	a.mainWindow.Style().Button.Hover.Data.Color = color.RGBA{58, 93, 121, 255}
+	a.mainWindow.Style().Button.Active.Data.Color = color.RGBA{63, 98, 126, 255}
 }

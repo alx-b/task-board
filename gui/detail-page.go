@@ -16,9 +16,11 @@ func (a *App) detailPage(w *nucular.Window) {
 	if w.ButtonText("Update") {
 
 	}
+	a.redButtonColor()
 	if w.ButtonText("Delete") {
 
 	}
+	a.defaultButtonColor()
 	w.Row(20).Dynamic(1)
 	w.Label("Project: "+a.selectedTask.Project, "LC")
 	w.Label("Name: "+a.selectedTask.Name, "LC")

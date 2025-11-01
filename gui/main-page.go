@@ -5,6 +5,7 @@ import (
 	"strings"
 
 	"github.com/aarzilli/nucular"
+	"github.com/aarzilli/nucular/rect"
 )
 
 func (a *App) mainPage(w *nucular.Window) {
@@ -19,14 +20,26 @@ func (a *App) mainPage(w *nucular.Window) {
 		a.inputs[1].Buffer = []rune(strings.Join(a.board.Project().Statuses, ","))
 		a.page = UPDATE_PROJECT
 	}
+	a.redButtonColor()
 	if w.ButtonText("Delete") {
-		a.board.DeleteProject(a.choices[a.selectedIndex])
-		a.choices = []string{"none"}
-		a.choices = append(a.choices, a.board.GetProjectNames()...)
-		a.selectedIndex = 0
-		a.board.GetProjectAndTasks(a.choices[a.selectedIndex])
-		return
+		a.mainWindow.PopupOpen("Delete", nucular.WindowMovable|nucular.WindowDynamic|nucular.WindowNoScrollbar, rect.Rect{X: 200, Y: 200, W: 230, H: 150}, true, func(w *nucular.Window) {
+			w.Row(24).StaticScaled(0)
+			w.Label("Delete?", "LC")
+			w.Row(24).StaticScaled(0, 0)
+			if w.ButtonText("Yes") {
+				a.board.DeleteProject(a.choices[a.selectedIndex])
+				a.choices = []string{"none"}
+				a.choices = append(a.choices, a.board.GetProjectNames()...)
+				a.selectedIndex = 0
+				a.board.GetProjectAndTasks(a.choices[a.selectedIndex])
+				w.Close()
+			}
+			if w.ButtonText("No") {
+				w.Close()
+			}
+		})
 	}
+	a.defaultButtonColor()
 
 	a.updateColumns(w)
 	w.Row(24).StaticScaled(150, 0)

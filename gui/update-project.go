@@ -60,6 +60,7 @@ func (a *App) updateProjectPage(w *nucular.Window) {
 
 		a.board.GetProjectAndTasks(projectName)
 
+		// TODO if statuses becomes less, index out of range error
 		for i := range oldStatuses {
 			if oldStatuses[i] != statuses[i] {
 				fmt.Println("old: ", oldStatuses[i])
