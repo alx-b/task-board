@@ -1,0 +1,80 @@
+package gui
+
+import (
+	"fmt"
+	"strings"
+
+	"github.com/aarzilli/nucular"
+)
+
+func (a *App) updateProjectPage(w *nucular.Window) {
+	w.Row(24).StaticScaled(150, 0)
+	if w.ButtonText("Back") {
+		a.choices = a.board.GetProjectNames()
+		// for i := range a.choices {
+		// 	if a.choices[i] == a.lastProjectName {
+		// 		a.selectedIndex = i
+		// 		break
+		// 	}
+		// }
+		a.board.GetProjectAndTasks(a.choices[a.selectedIndex])
+		// a.lastProjectName = ""
+		a.page = MAIN
+	}
+	w.Spacing(1)
+	w.Row(24).Dynamic(2)
+
+	labelTexts := []string{"Name", "Statuses"}
+	for i := range a.inputs {
+		w.Label(labelTexts[i], "LC")
+		if labelTexts[i] == "Statuses" {
+			w.Spacing(1)
+			w.Row(200).Dynamic(1)
+			a.inputs[i].Flags = nucular.EditMultiline
+			a.inputs[i].Edit(w)
+		} else {
+			a.inputs[i].Edit(w)
+		}
+	}
+	w.Row(24).Dynamic(2)
+	w.Spacing(2)
+	w.Spacing(1)
+	if w.ButtonText("Update") {
+		oldStatuses := a.board.Project().Statuses
+		projectName := string(a.inputs[0].Buffer)
+		statuses := strings.Split(string(a.inputs[1].Buffer), ",")
+		err := a.board.UpdateProject(
+			projectName,
+			statuses,
+			a.board.Project().Id,
+		)
+		if err != nil {
+			fmt.Println("Error with save project")
+			return
+		}
+
+		for i := range a.board.Tasks() {
+			a.board.Tasks()[i].Project = projectName
+			a.board.UpdateTask(a.board.Tasks()[i])
+		}
+
+		a.board.GetProjectAndTasks(projectName)
+
+		for i := range oldStatuses {
+			if oldStatuses[i] != statuses[i] {
+				fmt.Println("old: ", oldStatuses[i])
+				fmt.Println("new: ", statuses[i])
+				for j := range a.board.TasksByStatus()[oldStatuses[i]] {
+					a.board.TasksByStatus()[oldStatuses[i]][j].Status = statuses[i]
+					a.board.UpdateTask(a.board.TasksByStatus()[oldStatuses[i]][j])
+				}
+			}
+		}
+
+		// a.lastProjectName = string(a.inputs[0].Buffer)
+		for i := range a.inputs {
+			a.inputs[i].Buffer = []rune{}
+		}
+	}
+
+}

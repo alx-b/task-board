@@ -2,6 +2,7 @@ package gui
 
 import (
 	"fmt"
+	"strings"
 
 	"github.com/aarzilli/nucular"
 )
@@ -14,7 +15,9 @@ func (a *App) mainPage(w *nucular.Window) {
 	w.Label("Project", "LC")
 	a.updateDropdown(w)
 	if w.ButtonText("Update") {
-
+		a.inputs[0].Buffer = []rune(a.board.Project().Name)
+		a.inputs[1].Buffer = []rune(strings.Join(a.board.Project().Statuses, ","))
+		a.page = UPDATE_PROJECT
 	}
 	if w.ButtonText("Delete") {
 		a.board.DeleteProject(a.choices[a.selectedIndex])
