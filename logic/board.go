@@ -170,6 +170,15 @@ func (b *Board) DeleteProject(projectName string) error {
 	return nil
 }
 
+func (b *Board) DeleteTask(id int) error {
+	err := b.store.DeleteTask(id)
+	if err != nil {
+		fmt.Println("DeleteTask error: ", err)
+	}
+
+	return nil
+}
+
 // GetProjectNames fetch all projects and gather their names
 func (b *Board) GetProjectNames() []string {
 	projectNames := []string{}

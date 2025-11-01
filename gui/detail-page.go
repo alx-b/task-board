@@ -2,6 +2,7 @@ package gui
 
 import (
 	"github.com/aarzilli/nucular"
+	"github.com/aarzilli/nucular/rect"
 
 	"github.com/alx-b/task-board/logic"
 )
@@ -18,7 +19,21 @@ func (a *App) detailPage(w *nucular.Window) {
 	}
 	a.redButtonColor()
 	if w.ButtonText("Delete") {
-
+		a.mainWindow.PopupOpen("Delete", nucular.WindowMovable|nucular.WindowDynamic|nucular.WindowNoScrollbar, rect.Rect{X: 200, Y: 200, W: 230, H: 150}, true, func(w *nucular.Window) {
+			w.Row(24).StaticScaled(0)
+			w.Label("Delete?", "LC")
+			w.Row(24).StaticScaled(0, 0)
+			if w.ButtonText("Yes") {
+				a.board.DeleteTask(a.selectedTask.Id)
+				w.Close()
+				a.board.GetProjectAndTasks(a.choices[a.selectedIndex])
+				a.selectedTask = &logic.Task{}
+				a.page = MAIN
+			}
+			if w.ButtonText("No") {
+				w.Close()
+			}
+		})
 	}
 	a.defaultButtonColor()
 	w.Row(20).Dynamic(1)
