@@ -25,6 +25,14 @@ func NewBoard(store FullStorage) Board {
 	}
 }
 
+func (b *Board) Tasks() []Task {
+	return b.tasks
+}
+
+func (b *Board) Project() Project {
+	return b.project
+}
+
 func (b *Board) TasksByStatus() map[string][]Task {
 	return b.tasksByStatus
 }
@@ -112,8 +120,10 @@ func (b *Board) UpdateTask(task Task) error {
 }
 
 // UpdateProject update project to database
-func (b *Board) UpdateProject(project Project) error {
-	err := b.store.UpdateProject(project, "")
+func (b *Board) UpdateProject(name string, statuses []string, id int) error {
+	project := NewProject(name, statuses)
+	project.Id = id
+	err := b.store.UpdateProject(project)
 	if err != nil {
 		fmt.Println("UpdateProject error: ", err)
 	}

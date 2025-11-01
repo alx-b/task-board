@@ -9,7 +9,7 @@ type StorageProject interface {
 	DeleteProject(string) error
 	GetProjects() []Project
 	GetProject(string) Project
-	UpdateProject(Project, string) error
+	UpdateProject(Project) error
 }
 
 func isValid(input string, charLimit int) bool { return len(input) <= charLimit }

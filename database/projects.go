@@ -125,13 +125,13 @@ func (db *DB) GetProject(name string) logic.Project {
 	return project
 }
 
-func (db *DB) UpdateProject(project logic.Project, name string) error {
+func (db *DB) UpdateProject(project logic.Project) error {
 	result, err := db.conn.Exec(
-		"UPDATE projects SET name=?, possibleStatuses=?, insertDate=? WHERE name=?",
+		"UPDATE projects SET name=?, possibleStatuses=?, insertDate=? WHERE id=?",
 		project.Name,
 		strings.Join(project.Statuses, ","),
 		project.InsertDate,
-		name,
+		project.Id,
 	)
 
 	if err != nil {
