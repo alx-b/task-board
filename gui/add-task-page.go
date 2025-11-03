@@ -8,6 +8,9 @@ func (a *App) addTaskPage(w *nucular.Window) {
 	w.Row(24).StaticScaled(150, 0)
 	if w.ButtonText("Back") {
 		a.board.GetProjectAndTasks(a.choices[a.selectedIndex])
+		for i := range a.inputs {
+			a.inputs[i].Buffer = []rune{}
+		}
 		a.page = MAIN
 	}
 	w.Spacing(1)

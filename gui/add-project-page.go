@@ -19,12 +19,15 @@ func (a *App) addProjectPage(w *nucular.Window) {
 		}
 		a.board.GetProjectAndTasks(a.choices[a.selectedIndex])
 		a.lastProjectName = ""
+		for i := range a.inputs {
+			a.inputs[i].Buffer = []rune{}
+		}
 		a.page = MAIN
 	}
 	w.Spacing(1)
 	w.Row(24).Dynamic(2)
 
-	labelTexts := []string{"Name", "Statuses"}
+	labelTexts := []string{"Name", "Statuses  ex: one,two,my long column name"}
 	for i := range a.inputs {
 		w.Label(labelTexts[i], "LC")
 		if labelTexts[i] == "Statuses" {

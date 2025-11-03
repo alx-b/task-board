@@ -15,7 +15,9 @@ func (a *App) detailPage(w *nucular.Window) {
 	}
 	w.Spacing(1)
 	if w.ButtonText("Update") {
-
+		a.inputs[0].Buffer = []rune(a.selectedTask.Name)
+		a.inputs[1].Buffer = []rune(a.selectedTask.Description)
+		a.page = UPDATE_TASK
 	}
 	a.redButtonColor()
 	if w.ButtonText("Delete") {

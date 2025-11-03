@@ -17,6 +17,7 @@ const (
 	DETAIL_TASK
 	ADD_PROJECT
 	UPDATE_PROJECT
+	UPDATE_TASK
 )
 
 type App struct {
@@ -83,6 +84,8 @@ func (a *App) updateLoop(w *nucular.Window) {
 		a.addProjectPage(w)
 	case UPDATE_PROJECT:
 		a.updateProjectPage(w)
+	case UPDATE_TASK:
+		a.updateTaskPage(w)
 	}
 }
 

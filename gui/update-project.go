@@ -19,12 +19,15 @@ func (a *App) updateProjectPage(w *nucular.Window) {
 		// }
 		a.board.GetProjectAndTasks(a.choices[a.selectedIndex])
 		// a.lastProjectName = ""
+		for i := range a.inputs {
+			a.inputs[i].Buffer = []rune{}
+		}
 		a.page = MAIN
 	}
 	w.Spacing(1)
 	w.Row(24).Dynamic(2)
 
-	labelTexts := []string{"Name", "Statuses"}
+	labelTexts := []string{"Name", "Statuses  ex: one,two,my long column name"}
 	for i := range a.inputs {
 		w.Label(labelTexts[i], "LC")
 		if labelTexts[i] == "Statuses" {
@@ -60,9 +63,8 @@ func (a *App) updateProjectPage(w *nucular.Window) {
 
 		a.board.GetProjectAndTasks(projectName)
 
-		// TODO if statuses becomes less, index out of range error
-		for i := range oldStatuses {
-			if oldStatuses[i] != statuses[i] {
+		for i := range statuses {
+			if i < len(oldStatuses) && oldStatuses[i] != statuses[i] {
 				fmt.Println("old: ", oldStatuses[i])
 				fmt.Println("new: ", statuses[i])
 				for j := range a.board.TasksByStatus()[oldStatuses[i]] {
