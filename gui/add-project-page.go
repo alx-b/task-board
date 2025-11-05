@@ -17,6 +17,9 @@ func (a *App) addProjectPage(w *nucular.Window) {
 				break
 			}
 		}
+		if len(a.choices) < 1 {
+			a.choices = []string{"none"}
+		}
 		a.board.GetProjectAndTasks(a.choices[a.selectedIndex])
 		a.lastProjectName = ""
 		for i := range a.inputs {
