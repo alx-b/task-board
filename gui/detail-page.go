@@ -42,6 +42,7 @@ func (a *App) detailPage(w *nucular.Window) {
 	w.Label("Project: "+a.selectedTask.Project, "LC")
 	w.Label("Name: "+a.selectedTask.Name, "LC")
 	w.Label("Status: "+a.selectedTask.Status, "LC")
+	w.Label("Description:", "LC")
 	w.Row(400).Dynamic(1)
 	a.inputDisabled.Edit(w)
 
