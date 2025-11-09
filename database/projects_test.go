@@ -39,13 +39,13 @@ func TestGetProject(t *testing.T) {
 }
 
 func TestUpdateProject(t *testing.T) {
-	oldName := "testing"
 	proj := logic.Project{
+		Id:         1,
 		Name:       "new name",
 		Statuses:   []string{"to do", "doing", "done"},
 		InsertDate: "2025-10-10",
 	}
-	err := db.UpdateProject(proj, oldName)
+	err := db.UpdateProject(proj)
 
 	if err != nil {
 		t.Errorf("UpdateProject: %v", err)
@@ -55,6 +55,7 @@ func TestUpdateProject(t *testing.T) {
 
 func TestGetProjectAfterUpdate(t *testing.T) {
 	proj := logic.Project{
+		Id:         1,
 		Name:       "new name",
 		Statuses:   []string{"to do", "doing", "done"},
 		InsertDate: "2025-10-10",

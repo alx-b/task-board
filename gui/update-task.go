@@ -4,8 +4,6 @@ import (
 	"fmt"
 
 	"github.com/aarzilli/nucular"
-
-	"github.com/alx-b/task-board/logic"
 )
 
 func (a *App) updateTaskPage(w *nucular.Window) {
@@ -51,13 +49,11 @@ func (a *App) updateTaskPage(w *nucular.Window) {
 		fmt.Println("project: ", a.selectedTask.Project)
 
 		err := a.board.UpdateTask(
-			logic.Task{
-				Id:          a.selectedTask.Id,
-				Name:        string(a.inputs[0].Buffer),
-				Description: string(a.inputs[1].Buffer),
-				Status:      a.selectedTask.Status,
-				Project:     a.selectedTask.Project,
-			},
+			string(a.inputs[0].Buffer),
+			string(a.inputs[1].Buffer),
+			a.selectedTask.Status,
+			a.selectedTask.Project,
+			a.selectedTask.Id,
 		)
 		if err != nil {
 			fmt.Println("UpdateTask error: ", err)

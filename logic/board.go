@@ -1,6 +1,8 @@
 package logic
 
-import "fmt"
+import (
+	"fmt"
+)
 
 type FullStorage interface {
 	StorageProject
@@ -85,7 +87,7 @@ func (b *Board) ChangeTaskToPreviousStatus(task Task) Task {
 		return task
 	}
 	task.Status = newStatus
-	b.UpdateTask(task)
+	b.UpdateTask(task.Name, task.Description, task.Status, task.Project, task.Id)
 	b.GetProjectAndTasks(b.project.Name)
 
 	return task
@@ -98,7 +100,7 @@ func (b *Board) ChangeTaskToNextStatus(task Task) Task {
 		return task
 	}
 	task.Status = newStatus
-	b.UpdateTask(task)
+	b.UpdateTask(task.Name, task.Description, task.Status, task.Project, task.Id)
 	b.GetProjectAndTasks(b.project.Name)
 
 	return task
@@ -110,8 +112,10 @@ func (b *Board) GetPossibleStatusForProject() []string {
 }
 
 // UpdateTask update task to database
-func (b *Board) UpdateTask(task Task) error {
-	err := b.store.UpdateTask(task)
+func (b *Board) UpdateTask(name, description, status, project string, id int) error {
+	updatedTask := NewTask(name, description, status, project)
+	updatedTask.Id = id
+	err := b.store.UpdateTask(updatedTask)
 	if err != nil {
 		fmt.Println("UpdateTask error: ", err)
 	}

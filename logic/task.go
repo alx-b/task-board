@@ -23,7 +23,7 @@ type Task struct {
 }
 
 func NewTask(name, description, status, project string) Task {
-	if !isValid(name, 100) {
+	if !isValid(name, 200) {
 		return Task{}
 	}
 	if !isValid(description, 10000) {
