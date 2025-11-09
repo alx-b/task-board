@@ -25,7 +25,7 @@ func (a *App) updateProjectPage(w *nucular.Window) {
 		a.page = MAIN
 	}
 	w.Spacing(1)
-	w.Row(24).Dynamic(2)
+	w.Row(32).Dynamic(2)
 
 	labelTexts := []string{"Name", "Statuses  ex: one,two,my long column name"}
 	for i := range a.inputs {
@@ -57,8 +57,9 @@ func (a *App) updateProjectPage(w *nucular.Window) {
 		}
 
 		for i := range a.board.Tasks() {
-			a.board.Tasks()[i].Project = projectName
-			a.board.UpdateTask(a.board.Tasks()[i])
+			task := a.board.Tasks()[i]
+			task.Project = projectName
+			a.board.UpdateTask(task.Name, task.Description, task.Status, task.Project, task.Id)
 		}
 
 		a.board.GetProjectAndTasks(projectName)
@@ -68,8 +69,9 @@ func (a *App) updateProjectPage(w *nucular.Window) {
 				fmt.Println("old: ", oldStatuses[i])
 				fmt.Println("new: ", statuses[i])
 				for j := range a.board.TasksByStatus()[oldStatuses[i]] {
-					a.board.TasksByStatus()[oldStatuses[i]][j].Status = statuses[i]
-					a.board.UpdateTask(a.board.TasksByStatus()[oldStatuses[i]][j])
+					task := a.board.TasksByStatus()[oldStatuses[i]][j]
+					task.Status = statuses[i]
+					a.board.UpdateTask(task.Name, task.Description, task.Status, task.Project, task.Id)
 				}
 			}
 		}
